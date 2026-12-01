@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Mystery</title>
+<title>Birthday Mind Reader</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -18,7 +18,7 @@
 body {
     min-height: 100vh;
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #130d2a, #40205f, #8146a6);
+    background: linear-gradient(135deg, #130d27, #40205e, #8445a7);
     color: white;
     display: flex;
     justify-content: center;
@@ -30,17 +30,17 @@ body {
     width: 100%;
     max-width: 520px;
     padding: 30px;
-    border-radius: 25px;
-    background: rgba(255,255,255,0.10);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
     text-align: center;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
 }
 
-.logo {
-    font-size: 70px;
-    animation: float 3s infinite ease-in-out;
+.magic-icon {
+    font-size: 75px;
+    animation: float 3s ease-in-out infinite;
 }
 
 h1 {
@@ -49,170 +49,195 @@ h1 {
 }
 
 .subtitle {
-    color: #e4c9ff;
     font-size: 14px;
+    color: #e6caff;
+    line-height: 1.7;
     margin-bottom: 25px;
 }
 
-.step {
+.screen {
     display: none;
 }
 
-.step.active {
+.screen.active {
     display: block;
-    animation: appear 0.4s ease;
+    animation: fade 0.5s ease;
 }
 
-.step-count {
-    color: #ffd8ff;
-    margin-bottom: 10px;
-    font-size: 13px;
+.progress {
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 25px;
 }
 
-.question {
-    font-size: 21px;
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff9de2, #c9a1ff);
+    transition: width 0.4s;
+}
+
+.card-title {
+    font-size: 23px;
     font-weight: 700;
     margin: 15px 0;
 }
 
-.description {
-    color: #e7d9f5;
+.card-description {
+    color: #e7d7f6;
     font-size: 14px;
     line-height: 1.8;
-    margin-bottom: 18px;
 }
 
-input {
-    width: 100%;
-    padding: 15px;
-    border: 2px solid #d9b8ff;
-    border-radius: 14px;
-    outline: none;
-    text-align: center;
+.number-card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    background: #ffffff;
+    color: #49246b;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 25px 0;
+    min-height: 210px;
+    align-items: center;
+}
+
+.number {
     font-size: 20px;
-    font-family: inherit;
-    color: #43245e;
-    margin: 10px 0;
+    font-weight: 700;
+    padding: 8px 2px;
+    border-radius: 10px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
 }
 
 button {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     border: none;
-    border-radius: 13px;
+    border-radius: 14px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
-    margin-top: 12px;
     cursor: pointer;
     transition: 0.25s;
 }
 
-.primary {
-    background: linear-gradient(90deg, #ff9cdb, #c5a0ff);
-    color: #37164f;
-}
-
-.secondary {
-    background: rgba(255,255,255,0.12);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.35);
-}
-
 button:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     filter: brightness(1.1);
 }
 
-.calculation {
+.yes {
+    background: linear-gradient(90deg, #ff9bdf, #d5a6ff);
+    color: #35164d;
+}
+
+.no {
     background: rgba(255,255,255,0.12);
-    border-radius: 16px;
-    padding: 18px;
-    margin: 15px 0;
-    line-height: 1.8;
-    font-size: 15px;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
 }
 
-.calculation strong {
-    color: #ffe0a8;
-    font-size: 22px;
+.start {
+    background: linear-gradient(90deg, #ff9bdf, #d5a6ff);
+    color: #35164d;
 }
 
-.error {
-    color: #ffd0d0;
+.back {
+    background: transparent;
+    color: #e7d7f6;
     font-size: 13px;
     margin-top: 10px;
-    min-height: 20px;
 }
 
 .result {
-    font-size: 34px;
+    display: none;
+}
+
+.result.active {
+    display: block;
+    animation: reveal 1s ease;
+}
+
+.result-number {
+    font-size: 100px;
     font-weight: 800;
-    color: #ffe0a8;
-    margin: 20px 0;
-    animation: appear 1s ease;
+    line-height: 1.2;
+    color: #ffe1a6;
+    text-shadow: 0 0 35px rgba(255,220,160,0.35);
+}
+
+.result-title {
+    font-size: 26px;
+    margin: 20px 0 10px;
+}
+
+.result-message {
+    color: #f0dcff;
+    line-height: 1.8;
+    margin-bottom: 20px;
 }
 
 .result-box {
-    background: rgba(255,255,255,0.12);
-    padding: 22px;
+    background: rgba(255,255,255,0.10);
+    padding: 25px;
     border-radius: 20px;
-    margin-top: 20px;
+    margin: 20px 0;
 }
 
-.message {
-    color: #f0ddff;
-    line-height: 1.8;
-    margin-top: 15px;
-}
-
-.celebration {
-    font-size: 30px;
-    margin: 15px 0;
-}
-
-.history {
-    text-align: left;
-    margin-top: 20px;
-    background: rgba(0,0,0,0.15);
-    border-radius: 15px;
-    padding: 15px;
-    font-size: 13px;
+.emoji-party {
+    font-size: 35px;
     line-height: 2;
 }
 
-.history h3 {
-    text-align: center;
-    color: #ffe0a8;
-    margin-bottom: 8px;
-}
-
-.history div {
-    border-bottom: 1px solid rgba(255,255,255,0.12);
-    padding: 4px 0;
+.card-footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #ddc7f0;
 }
 
 @keyframes float {
     0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-12px); }
 }
 
-@keyframes appear {
+@keyframes fade {
     from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes reveal {
+    0% { opacity: 0; transform: scale(0.4); }
+    70% { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
 @media(max-width:480px) {
     .container {
-        padding: 22px 17px;
+        padding: 22px 16px;
     }
 
     h1 {
         font-size: 25px;
     }
 
-    .question {
-        font-size: 19px;
+    .number-card {
+        padding: 12px;
+        gap: 5px;
+    }
+
+    .number {
+        font-size: 17px;
+    }
+
+    .result-number {
+        font-size: 85px;
     }
 }
 </style>
@@ -222,366 +247,252 @@ button:hover {
 
 <div class="container">
 
-    <div class="logo">🎂</div>
+    <div class="magic-icon">🔮</div>
 
-    <h1>Birthday Mystery</h1>
+    <h1>Birthday Mind Reader</h1>
 
-    <p class="subtitle">✨ Follow the numbers... I will guess your birthday! ✨</p>
+    <p class="subtitle">
+        Think of your birthday day.<br>
+        I will try to discover it using magic!
+    </p>
 
-    <!-- STEP 1 -->
-    <div class="step active" id="step1">
+    <!-- WELCOME -->
+    <div class="screen active" id="welcome">
 
-        <div class="step-count">STEP 1 OF 6</div>
+        <div class="result-box">
+            <div class="emoji-party">✨ 🎩 ✨</div>
 
-        <div class="question">Let's begin! 🎁</div>
+            <h2>Think of a number</h2>
 
-        <p class="description">
-            Think about your birthday.
-            I am going to reveal it through a little mathematical magic!
-        </p>
+            <p class="card-description">
+                Think of the day of your birthday.<br>
+                If your birthday is on the 21st,
+                think of 21.<br><br>
 
-        <button class="primary" onclick="goTo(2)">
+                Don't tell me your number!<br>
+                Just look at the cards and answer YES or NO.
+            </p>
+        </div>
+
+        <button class="start" onclick="startGame()">
             Start the Magic ✨
         </button>
     </div>
 
-    <!-- STEP 2 -->
-    <div class="step" id="step2">
+    <!-- GAME -->
+    <div class="screen" id="game">
 
-        <div class="step-count">STEP 1 OF 6</div>
+        <div id="cardCounter">CARD 1 OF 5</div>
 
-        <div class="question">Which month were you born? 📅</div>
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
 
-        <p class="description">
-            Enter your birth month as a number.<br>
-            January = 1, February = 2 ... December = 12
+        <div class="card-title" id="question">
+            Does your birthday number appear here?
+        </div>
+
+        <p class="card-description">
+            Look carefully at the numbers below.<br>
+            Is your birthday day present on this card?
         </p>
 
-        <input type="number" id="monthInput" min="1" max="12"
-        placeholder="Enter month number (1-12)">
+        <div class="number-card" id="numberCard"></div>
 
-        <div class="error" id="error2"></div>
+        <div class="buttons">
+            <button class="yes" onclick="answer(true)">YES ✨</button>
+            <button class="no" onclick="answer(false)">NO 🌙</button>
+        </div>
 
-        <button class="primary" onclick="submitMonth()">
-            Continue →
-        </button>
-    </div>
-
-    <!-- STEP 3 -->
-    <div class="step" id="step3">
-
-        <div class="step-count">STEP 2 OF 6</div>
-
-        <div class="question">Multiply your month by 2 🧮</div>
-
-        <div class="calculation" id="calc2"></div>
-
-        <p class="description">
-            Enter the answer you got.
-        </p>
-
-        <input type="number" id="multiplyInput"
-        placeholder="Enter your answer">
-
-        <div class="error" id="error3"></div>
-
-        <button class="primary" onclick="submitMultiply()">
-            Continue →
-        </button>
-    </div>
-
-    <!-- STEP 4 -->
-    <div class="step" id="step4">
-
-        <div class="step-count">STEP 3 OF 6</div>
-
-        <div class="question">Now add 5 ➕</div>
-
-        <div class="calculation" id="calc3"></div>
-
-        <p class="description">
-            Enter your new answer.
-        </p>
-
-        <input type="number" id="addInput"
-        placeholder="Enter your answer">
-
-        <div class="error" id="error4"></div>
-
-        <button class="primary" onclick="submitAdd()">
-            Continue →
-        </button>
-    </div>
-
-    <!-- STEP 5 -->
-    <div class="step" id="step5">
-
-        <div class="step-count">STEP 4 OF 6</div>
-
-        <div class="question">Multiply that number by 50 ✖️</div>
-
-        <div class="calculation" id="calc4"></div>
-
-        <p class="description">
-            Enter the result.
-        </p>
-
-        <input type="number" id="multiply50Input"
-        placeholder="Enter your answer">
-
-        <div class="error" id="error5"></div>
-
-        <button class="primary" onclick="submitMultiply50()">
-            Continue →
-        </button>
-    </div>
-
-    <!-- STEP 6 -->
-    <div class="step" id="step6">
-
-        <div class="step-count">STEP 5 OF 6</div>
-
-        <div class="question">Add your birthday day number 🎈</div>
-
-        <p class="description">
-            For example, if you were born on the 14th,
-            add 14 to your current number.
-        </p>
-
-        <div class="calculation" id="calc5"></div>
-
-        <input type="number" id="dayInput" min="1" max="31"
-        placeholder="Enter birth day (1-31)">
-
-        <div class="error" id="error6"></div>
-
-        <button class="primary" onclick="submitDay()">
-            Continue →
-        </button>
-    </div>
-
-    <!-- STEP 7 -->
-    <div class="step" id="step7">
-
-        <div class="step-count">STEP 6 OF 6</div>
-
-        <div class="question">Final step! Subtract 250 🎯</div>
-
-        <div class="calculation" id="calc6"></div>
-
-        <p class="description">
-            Enter the final number. Your birthday is almost revealed!
-        </p>
-
-        <input type="number" id="finalInput"
-        placeholder="Enter final number">
-
-        <div class="error" id="error7"></div>
-
-        <button class="primary" onclick="submitFinal()">
-            Reveal My Birthday 🎉
-        </button>
+        <div class="card-footer">
+            Answer honestly! I am getting closer... 🔮
+        </div>
     </div>
 
     <!-- RESULT -->
-    <div class="step" id="step8">
+    <div class="screen" id="resultScreen">
 
-        <div class="celebration">🎊🎉🎈🎊</div>
+        <div class="result active">
 
-        <h2>Your Birthday Has Been Revealed!</h2>
+            <div class="emoji-party" id="party">🎉🎊🎉</div>
 
-        <div class="result-box">
-            <div class="result" id="birthdayResult"></div>
-            <div class="message" id="birthdayMessage"></div>
+            <h2 class="result-title">
+                I have discovered your birthday!
+            </h2>
+
+            <div class="result-box">
+
+                <p class="card-description">
+                    Your birthday day is...
+                </p>
+
+                <div class="result-number" id="birthdayNumber">
+                    ?
+                </div>
+
+                <h2 id="ordinal"></h2>
+
+                <div class="emoji-party">
+                    🎂 🎁 ✨
+                </div>
+            </div>
+
+            <p class="result-message" id="resultMessage"></p>
+
+            <button class="start" onclick="restartGame()">
+                Play Again 🔄
+            </button>
+
         </div>
-
-        <div class="history" id="history"></div>
-
-        <div class="celebration">🎂 💜 🎁</div>
-
-        <button class="primary" onclick="restart()">
-            Play Again 🔄
-        </button>
     </div>
 
 </div>
 
 <script>
 
-let month = 0;
-let step2 = 0;
-let step3 = 0;
-let step4 = 0;
-let day = 0;
-let step6 = 0;
+// Binary birthday cards
+// Each card has a value that contributes to the final birthday day.
 
-const months = [
-    "", "January", "February", "March", "April",
-    "May", "June", "July", "August",
-    "September", "October", "November", "December"
+const cards = [
+    { value: 1 },
+    { value: 2 },
+    { value: 4 },
+    { value: 8 },
+    { value: 16 }
 ];
 
-function goTo(number) {
-    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
-    document.getElementById("step" + number).classList.add("active");
+let currentCard = 0;
+let birthday = 0;
+
+// Create each card using binary number logic
+function generateCard(value) {
+
+    let numbers = [];
+
+    for (let i = 1; i <= 31; i++) {
+
+        if ((i & value) !== 0) {
+            numbers.push(i);
+        }
+
+    }
+
+    return numbers;
 }
 
-function showError(id, message) {
-    document.getElementById(id).textContent = message;
+// Switch screens
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
 }
 
-function submitMonth() {
+// Start
+function startGame() {
 
-    month = Number(document.getElementById("monthInput").value);
+    currentCard = 0;
+    birthday = 0;
 
-    if (!Number.isInteger(month) || month < 1 || month > 12) {
-        showError("error2", "Please enter a month number from 1 to 12.");
+    showScreen("game");
+    displayCard();
+}
+
+// Display current card
+function displayCard() {
+
+    if (currentCard >= cards.length) {
+        revealBirthday();
         return;
     }
 
-    showError("error2", "");
+    const card = cards[currentCard];
+    const numbers = generateCard(card.value);
 
-    step2 = month * 2;
+    document.getElementById("cardCounter").textContent =
+        "CARD " + (currentCard + 1) + " OF " + cards.length;
 
-    document.getElementById("calc2").innerHTML =
-        month + " × 2 = <strong>" + step2 + "</strong>";
+    document.getElementById("progressFill").style.width =
+        (currentCard / cards.length * 100) + "%";
 
-    goTo(3);
+    document.getElementById("question").textContent =
+        "Is your birthday number on this card?";
+
+    const cardElement = document.getElementById("numberCard");
+
+    cardElement.innerHTML = "";
+
+    numbers.forEach(number => {
+
+        const item = document.createElement("div");
+
+        item.className = "number";
+        item.textContent = number;
+
+        cardElement.appendChild(item);
+
+    });
 }
 
-function submitMultiply() {
+// User YES or NO
+function answer(isYes) {
 
-    const value = Number(document.getElementById("multiplyInput").value);
-
-    if (value !== step2) {
-        showError("error3", "Please check the multiplication and try again.");
-        return;
+    if (isYes) {
+        birthday += cards[currentCard].value;
     }
 
-    showError("error3", "");
+    currentCard++;
 
-    step3 = step2 + 5;
-
-    document.getElementById("calc3").innerHTML =
-        step2 + " + 5 = <strong>" + step3 + "</strong>";
-
-    goTo(4);
+    displayCard();
 }
 
-function submitAdd() {
+// Ordinal helper
+function ordinal(number) {
 
-    const value = Number(document.getElementById("addInput").value);
-
-    if (value !== step3) {
-        showError("error4", "That answer is incorrect. Please calculate again.");
-        return;
+    if (number % 100 >= 11 && number % 100 <= 13) {
+        return number + "th";
     }
 
-    showError("error4", "");
-
-    step4 = step3 * 50;
-
-    document.getElementById("calc4").innerHTML =
-        step3 + " × 50 = <strong>" + step4 + "</strong>";
-
-    goTo(5);
+    switch (number % 10) {
+        case 1: return number + "st";
+        case 2: return number + "nd";
+        case 3: return number + "rd";
+        default: return number + "th";
+    }
 }
 
-function submitMultiply50() {
+// Reveal
+function revealBirthday() {
 
-    const value = Number(document.getElementById("multiply50Input").value);
+    showScreen("resultScreen");
 
-    if (value !== step4) {
-        showError("error5", "Check your multiplication and try again.");
-        return;
-    }
+    document.getElementById("progressFill").style.width = "100%";
 
-    showError("error5", "");
+    document.getElementById("birthdayNumber").textContent =
+        birthday;
 
-    document.getElementById("calc5").innerHTML =
-        "Your current number is <strong>" + step4 + "</strong>";
+    document.getElementById("ordinal").textContent =
+        ordinal(birthday) + " of the month!";
 
-    goTo(6);
+    document.getElementById("resultMessage").textContent =
+        "I found your birthday day using your YES and NO answers! " +
+        "Was I right? 🎉";
+
+    document.getElementById("party").textContent =
+        "🎉🎊🎈🎂🎈🎊🎉";
 }
 
-function submitDay() {
+// Restart
+function restartGame() {
 
-    day = Number(document.getElementById("dayInput").value);
+    birthday = 0;
+    currentCard = 0;
 
-    const maxDay = new Date(2024, month, 0).getDate();
+    showScreen("welcome");
 
-    if (!Number.isInteger(day) || day < 1 || day > maxDay) {
-        showError("error6", "Enter a valid day for your selected month.");
-        return;
-    }
-
-    showError("error6", "");
-
-    step6 = step4 + day;
-
-    document.getElementById("calc6").innerHTML =
-        step4 + " + " + day + " = <strong>" + step6 + "</strong><br><br>" +
-        "Now subtract 250 from this number.";
-
-    goTo(7);
-}
-
-function submitFinal() {
-
-    const value = Number(document.getElementById("finalInput").value);
-    const correctAnswer = step6 - 250;
-
-    if (value !== correctAnswer) {
-        showError("error7", "Check your subtraction and try again.");
-        return;
-    }
-
-    showError("error7", "");
-
-    // Reveal birthday
-    const birthdayCode = value;
-    const predictedMonth = Math.floor(birthdayCode / 100);
-    const predictedDay = birthdayCode % 100;
-
-    if (predictedMonth !== month || predictedDay !== day) {
-        showError("error7", "Something went wrong. Please restart.");
-        return;
-    }
-
-    document.getElementById("birthdayResult").innerHTML =
-        "🎂 " + months[predictedMonth] + " " + predictedDay;
-
-    document.getElementById("birthdayMessage").innerHTML =
-        "✨ I predicted your birthday! ✨<br><br>" +
-        "Is this your special day? Thanks for playing " +
-        "the Birthday Mystery! 💜";
-
-    document.getElementById("history").innerHTML =
-        "<h3>🔮 The Magic Behind the Guess</h3>" +
-        "<div>Birth month: " + month + "</div>" +
-        "<div>Multiply by 2: " + step2 + "</div>" +
-        "<div>Add 5: " + step3 + "</div>" +
-        "<div>Multiply by 50: " + step4 + "</div>" +
-        "<div>Add birthday day: " + step6 + "</div>" +
-        "<div>Subtract 250: " + value + "</div>" +
-        "<div><b>Final Birthday Code: " + value + "</b></div>";
-
-    goTo(8);
-}
-
-function restart() {
-
-    month = 0;
-    step2 = 0;
-    step3 = 0;
-    step4 = 0;
-    day = 0;
-    step6 = 0;
-
-    document.querySelectorAll("input").forEach(input => input.value = "");
-    document.querySelectorAll(".error").forEach(error => error.textContent = "");
-
-    goTo(1);
+    document.getElementById("progressFill").style.width = "0%";
 }
 
 </script>
